@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="enginer">
+  <xacro:property name="mount" value="${xacro.load_yaml('../config/camera_mount.yaml')}"/>
+  <xacro:arg name="base_xyz" default="${' '.join(map(str, mount.arm_base_to_base_link.xyz))}"/>
+  <xacro:arg name="base_rpy" default="${' '.join(map(str, mount.arm_base_to_base_link.rpy))}"/>
+  <xacro:arg name="camera_xyz" default="${' '.join(map(str, mount.platform_to_camera_optical.xyz))}"/>
+  <xacro:arg name="camera_rpy" default="${' '.join(map(str, mount.platform_to_camera_optical.rpy))}"/>
+
+  <link name="arm_base"/>
+  <joint name="arm_base_to_base_link" type="fixed">
+    <parent link="arm_base"/>
+    <child link="base_link"/>
+    <origin xyz="$(arg base_xyz)" rpy="$(arg base_rpy)"/>
+  </joint>
+  <link name="base_link">
+  </link>
+  <link name="Link_1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_1.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_2.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_2.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_3">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_3.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_3.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_4">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_4.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_4.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_5">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_5.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_5.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_6">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_6.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_6.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link_3_1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_3_1.stl"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://enginer_description/meshes/Link_3_1.stl"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Joint_1" type="revolute">
+    <parent link="base_link"/>
+    <child link="Link_1"/>
+    <origin xyz="0.03 0.038 -0.004" rpy="0 0 -1.57079633"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+  <joint name="Joint_2" type="revolute">
+    <parent link="Link_1"/>
+    <child link="Link_2"/>
+    <origin xyz="0 0.08125 0.05" rpy="-1.57079633 -0.34909265 3.14159265"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+  <joint name="Joint_3" type="revolute">
+    <parent link="Link_2"/>
+    <child link="Link_3"/>
+    <origin xyz="0.36 0.00000965 -0.0244142" rpy="0 0 -1.3265"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+  <joint name="Joint_4" type="revolute">
+    <parent link="Link_3"/>
+    <child link="Link_4"/>
+    <origin xyz="0.00001642 -0.21449998 0.1056642" rpy="1.5708 0 0.00007658"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+  <joint name="Joint_5" type="revolute">
+    <parent link="Link_4"/>
+    <child link="Link_5"/>
+    <origin xyz="-0.00025657 -0.04899879 0.1475002" rpy="1.5708 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+  <joint name="Joint_6" type="revolute">
+    <parent link="Link_5"/>
+    <child link="Link_6"/>
+    <origin xyz="0.00025658 0.00499964 -0.04899937" rpy="-1.5708 0 1e-8"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+  </joint>
+  <joint name="Joint_3_1" type="revolute">
+    <parent link="Link_2"/>
+    <child link="Link_3_1"/>
+    <origin xyz="0.36 0.00000965 -0.0244142" rpy="0 0 -1.22170366"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="10" velocity="1"/>
+    <mimic joint="Joint_2" multiplier="-1" offset="0"/>
+  </joint>
+  <!-- 安装位姿直接描述光学坐标系：X 向右，Y 向下，Z 朝镜头前方。 -->
+  <link name="camera_optical">
+    <!-- CS016-10UC 机身包络。光心暂估在机身中心前 20 mm；镜头外形待定。 -->
+    <visual>
+      <origin xyz="0 0 -0.020" rpy="0 0 0"/>
+      <geometry><box size="0.029 0.029 0.030"/></geometry>
+      <material name="camera_gray"><color rgba="0.22 0.27 0.30 1"/></material>
+    </visual>
+  </link>
+  <joint name="platform_to_camera_optical" type="fixed">
+    <parent link="Link_3_1"/>
+    <child link="camera_optical"/>
+    <origin xyz="$(arg camera_xyz)" rpy="$(arg camera_rpy)"/>
+  </joint>
+</robot>
